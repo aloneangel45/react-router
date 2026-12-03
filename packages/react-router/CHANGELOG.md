@@ -1,5 +1,30 @@
 # `react-router`
 
+## v8.5.4
+
+### Patch Changes
+
+- Stop a navigation interrupted while awaiting `getContext`, so it no longer commits after the newer navigation or leaves `navigation.state` stuck at `"loading"` ([#15718](https://github.com/remix-run/react-router/pull/15718))
+
+- Reload the page when a manifest mismatch target only differs by its hash ([#15840](https://github.com/remix-run/react-router/pull/15840))
+
+  Fetcher discovery on a URL with a hash assigned `location.href` to the current document, which only moves the fragment and leaves the old build in place.
+
+- Align `createMemoryHistory().createURL()` with browser and static history URL creation ([#15836](https://github.com/remix-run/react-router/pull/15836))
+  - Treat leading `//` and `\\` as path separators instead of a protocol-relative host, so data routers in memory environments build loader/action request URLs with the expected pathname
+  - Encode trailing spaces at the end of the supplied URL instead of trimming them
+
+- Preserve falsy `location.state` values in `createBrowserHistory()` and `createHashHistory()` ([#15821](https://github.com/remix-run/react-router/pull/15821))
+  - Use nullish coalescing when reading `history.state.usr` so falsy values (`false`, `0`, `""`, `NaN`) are not coerced to `null` across `<BrowserRouter>`, `<HashRouter>`, `createBrowserRouter()`, `createHashRouter()`, and `<HydratedRouter>`
+
+- Revalidate all selected loaders when the page URL contains a stale `_routes` parameter. This fixes a missing loader result after submitting a form or fetcher following a middleware redirect. ([#15849](https://github.com/remix-run/react-router/pull/15849))
+
+- Fix unmatched navigations crashing when multiple top-level routes have no root layout route ([#15650](https://github.com/remix-run/react-router/pull/15650))
+
+  Preserve the synthetic 404 match when synchronizing route elements so unmatched navigations and revalidations reach the default error boundary.
+
+- Skip revalidation after an action throws `data()` with a 4xx/5xx status, matching actions that throw or return a `Response` and exposing the status as `actionStatus` to `shouldRevalidate` ([#15837](https://github.com/remix-run/react-router/pull/15837))
+
 ## v8.5.3
 
 ### Patch Changes
